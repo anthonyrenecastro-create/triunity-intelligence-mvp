@@ -11,6 +11,7 @@ import { mcalController } from '../server/mcal/mcalController';
 
 let passedTests = 0;
 let totalTests = 0;
+const initialState = JSON.parse(JSON.stringify(mcalStorage.getState())) as ReturnType<typeof mcalStorage.getState>;
 
 function runTest(name: string, fn: () => void | Promise<void>) {
   totalTests++;
@@ -201,11 +202,13 @@ async function main() {
   console.log('======================================================\n');
 
   if (passedTests !== totalTests) {
-    process.exit(1);
+    process.exitCode = 1;
   }
 }
 
-main().catch(err => {
+main().finally(() => {
+  mcalStorage.saveState(initialState);
+}).catch(err => {
   console.error('Fatal test runner error:', err);
   process.exit(1);
 });

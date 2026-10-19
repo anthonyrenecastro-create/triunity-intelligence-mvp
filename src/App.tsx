@@ -21,6 +21,7 @@ import { MCALMemory } from './components/MCALMemory';
 import { TriunityChat } from './components/TriunityChat';
 import { FinanceVolatilityChart } from './components/FinanceVolatilityChart';
 import { ArchitectureModal } from './components/ArchitectureModal';
+import { ConnectorsManager } from './components/ConnectorsManager';
 import {
   MessageSquare,
   Sliders,
@@ -32,6 +33,7 @@ import {
   ChevronRight,
   Sparkles,
   TrendingUp,
+  Cable,
 } from 'lucide-react';
 
 export default function App() {
@@ -93,7 +95,9 @@ export default function App() {
   const [hasGeminiKey, setHasGeminiKey] = useState(false);
 
   // View state: 'chat' (conversational view) vs 'instruments' (inspect backend math)
-  const [activeTab, setActiveTab] = useState<'chat' | 'instruments' | 'feeds' | 'memory'>('chat');
+  const [activeTab, setActiveTab] = useState<'chat' | 'instruments' | 'feeds' | 'memory' | 'connectors'>(() =>
+    new URLSearchParams(window.location.search).has('connectors') ? 'connectors' : 'chat'
+  );
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Fetch full MCAL state
@@ -352,6 +356,17 @@ export default function App() {
                   {pkm.length}
                 </span>
               </button>
+              <button
+                onClick={() => setActiveTab('connectors')}
+                className={`px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+                  activeTab === 'connectors'
+                    ? 'bg-cyan-500 text-slate-950 font-bold shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Cable className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">Connectors</span>
+              </button>
             </div>
 
             <button
@@ -484,6 +499,8 @@ export default function App() {
             />
           </div>
         )}
+
+        {activeTab === 'connectors' && <ConnectorsManager />}
       </main>
 
       {/* Blueprint Documentation Modal */}

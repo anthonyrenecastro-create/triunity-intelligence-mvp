@@ -4,6 +4,15 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { mcalController, mcalStorage, predictiveIndex } from './server/mcal/index';
+import { createComposioLink, discoverComposioTools, executeComposioTool, listComposioAccounts, revokeComposioAccount } from './server/connectors/composio';
+import { getAuditEntries, writeAuditEntry } from './server/connectors/auditLogger';
+import { connectorRequested, classifyRequest } from './server/connectors/orchestrator';
+import { getAuthConfigId, isConnectorId, listConnectors, getComposioToolkit } from './server/connectors/registry';
+import { ConnectorAuth, ConnectorSession } from './server/connectors/connectorAuth';
+import { createConfirmation, consumeConfirmation } from './server/connectors/confirmation';
+import { evidenceGateway } from './server/connectors/evidenceGateway';
+import { executeAuthorizedTool } from './server/connectors/toolExecutor';
+import { validateToolArguments } from './server/connectors/permissions';
 
 dotenv.config();
 
@@ -12,6 +21,12 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+const connectorAuth = new ConnectorAuth({
+  adminPassword: process.env.CONNECTOR_ADMIN_PASSWORD,
+  sessionSecret: process.env.CONNECTOR_SESSION_SECRET,
+  userId: process.env.COMPOSIO_USER_ID || 'triunity-owner',
+});
+const loginAttempts = new Map<string, number[]>();
 
 app.use(express.json());
 
@@ -25,13 +40,7 @@ export interface FeedState {
 }
 
 let activeFeeds: FeedState = {
-  finance: [
-    { symbol: 'BTC/USD', price: 92450.00, change24h: 3.42, volume: '$42.1B', status: 'Bullish Continuation' },
-    { symbol: 'ETH/USD', price: 3410.50, change24h: -0.85, volume: '$18.4B', status: 'Consolidation' },
-    { symbol: 'SPY', price: 592.80, change24h: 0.45, volume: '$68.2B', status: 'All-Time Range' },
-    { symbol: 'NVDA', price: 148.20, change24h: 2.15, volume: '$31.5B', status: 'Momentum Breakout' },
-    { symbol: '10Y-YIELD', price: 4.38, change24h: 0.04, volume: 'Treasury', status: 'Elevated' },
-  ],
+  finance: [],
   news: [
     { id: 'n-1', headline: 'Global Semiconductor Alliance Announces Next-Gen Optical Interconnect Standard', region: 'Global', sector: 'Hardware/Tech', impact: 'High', time: '12m ago' },
     { id: 'n-2', headline: 'Central Banks Formalize Cross-Border Instant Liquidity Rail Architecture', region: 'Europe/Americas', sector: 'Macroeconomics', impact: 'High', time: '28m ago' },
@@ -53,14 +62,6 @@ let activeFeeds: FeedState = {
     { id: 'p-3', item: 'Noise-Cancelling Studio Reference Headphones', amazonPrice: 348, bestBuyPrice: 379, bhPrice: 329, sentiment: '96% Positive (Exceptional flat curve reproduction)', valueScore: 9.4 },
   ],
 };
-
-// Periodic tick simulation to give live continuous stream dynamics
-setInterval(() => {
-  const btcDelta = (Math.random() - 0.48) * 120;
-  const nvdaDelta = (Math.random() - 0.47) * 0.8;
-  activeFeeds.finance[0].price = Math.round((activeFeeds.finance[0].price + btcDelta) * 100) / 100;
-  activeFeeds.finance[3].price = Math.round((activeFeeds.finance[3].price + nvdaDelta) * 100) / 100;
-}, 4000);
 
 // Helper function to call Gemini with model resilience
 async function callGemini(promptText: string, systemInstruction: string, temperature: number = 0.7): Promise<string | null> {
@@ -120,6 +121,240 @@ app.get('/api/health', (req: Request, res: Response) => {
     memoryArchitecture: 'Memory Calibration Active Ledger (MCAL) v1.0 [ACR, RCL, PKM]',
     pipeline: 'Prompt → Euler → Parabola → PCI → Preliminary Synthesis → Euler Feedback → Final Synthesis → MCAL Update',
   });
+});
+
+app.get('/api/connectors', (_req: Request, res: Response) => {
+  res.json({ connectors: listConnectors(), identityAvailable: connectorAuth.enabled, executionEnabled: connectorAuth.enabled && Boolean(process.env.COMPOSIO_API_KEY) });
+});
+
+app.get('/api/connectors/auth', (req: Request, res: Response) => {
+  const session = resolveConnectorSession(req);
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({
+    configured: connectorAuth.enabled,
+    authenticated: Boolean(session),
+    csrfToken: session?.csrfToken,
+    mode: 'single_owner',
+  });
+});
+
+app.post('/api/connectors/auth/login', (req: Request, res: Response) => {
+  if (!connectorAuth.enabled) {
+    res.status(503).json({ error: 'Set a 16+ character CONNECTOR_ADMIN_PASSWORD and 32+ character CONNECTOR_SESSION_SECRET.' });
+    return;
+  }
+  if (!isAllowedOrigin(req)) {
+    res.status(403).json({ error: 'Request origin is not allowed.' });
+    return;
+  }
+  const remote = req.ip || 'unknown';
+  const now = Date.now();
+  const recentAttempts = (loginAttempts.get(remote) || []).filter((time) => now - time < 60_000);
+  if (recentAttempts.length >= 5) {
+    res.status(429).json({ error: 'Too many login attempts. Try again in one minute.' });
+    return;
+  }
+  if (!loginAttempts.has(remote) && loginAttempts.size >= 2_000) {
+    const oldestIp = loginAttempts.keys().next().value;
+    if (oldestIp) loginAttempts.delete(oldestIp);
+  }
+  recentAttempts.push(now);
+  loginAttempts.set(remote, recentAttempts);
+  try {
+    const { cookieValue, session } = connectorAuth.login(req.body?.password);
+    res.setHeader('Set-Cookie', buildSessionCookie(cookieValue));
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ authenticated: true, csrfToken: session.csrfToken, mode: 'single_owner' });
+  } catch {
+    res.status(401).json({ error: 'Invalid credentials.' });
+  }
+});
+
+app.post('/api/connectors/auth/logout', (req: Request, res: Response) => {
+  const session = requireConnectorSession(req, res);
+  if (!session) return;
+  if (!verifyMutation(req, res, session)) return;
+  connectorAuth.logout(session);
+  res.setHeader('Set-Cookie', buildSessionCookie('', true));
+  res.json({ authenticated: false });
+});
+
+app.get('/api/connectors/status', async (req: Request, res: Response) => {
+  const session = resolveConnectorSession(req);
+  if (!session) {
+    res.json({ connectors: listConnectors(), identityAvailable: connectorAuth.enabled, authenticated: false, executionEnabled: false });
+    return;
+  }
+  if (!process.env.COMPOSIO_API_KEY) {
+    res.json({ connectors: listConnectors(), identityAvailable: true, authenticated: true, executionEnabled: false });
+    return;
+  }
+  try {
+    const accounts = await listComposioAccounts(session.userId);
+    const connectors = listConnectors().map((connector) => {
+      const account = accounts.find((candidate) => candidate.toolkit === getComposioToolkit(connector.id) && candidate.status === 'ACTIVE');
+      return { ...connector, connected: Boolean(account), accountId: account?.id, accountStatus: account?.status };
+    });
+    res.json({ connectors, identityAvailable: true, authenticated: true, executionEnabled: Boolean(process.env.COMPOSIO_API_KEY) });
+  } catch (error) {
+    console.error('[Connectors] Account status lookup failed:', error);
+    res.status(502).json({ error: 'Unable to retrieve connector status from Composio.' });
+  }
+});
+
+app.get('/api/connectors/tools', async (req: Request, res: Response) => {
+  if (!requireConnectorSession(req, res)) return;
+  const connectorId = req.query.connector;
+  if (!isConnectorId(connectorId)) {
+    res.status(400).json({ error: 'A supported connector ID is required.' });
+    return;
+  }
+  const toolkit = getComposioToolkit(connectorId);
+  if (!toolkit) {
+    res.status(503).json({ error: 'Tool discovery is not configured for this connector.' });
+    return;
+  }
+  try {
+    const tools = await discoverComposioTools(toolkit);
+    res.json({ connector: connectorId, tools });
+  } catch (error) {
+    console.error('[Connectors] Tool discovery failed:', error);
+    res.status(502).json({ error: 'Tool discovery failed. Check the server-side Composio configuration.' });
+  }
+});
+
+app.post('/api/connectors/connect', async (req: Request, res: Response) => {
+  const session = requireConnectorSession(req, res);
+  if (!session || !verifyMutation(req, res, session)) return;
+  const connectorId = req.body?.connector;
+  if (!isConnectorId(connectorId)) {
+    res.status(400).json({ error: 'A supported connector ID is required.' });
+    return;
+  }
+  const authConfigId = getAuthConfigId(connectorId);
+  if (!getComposioToolkit(connectorId) || !authConfigId) {
+    res.status(503).json({ error: 'Composio API key and service auth-config ID are required.' });
+    return;
+  }
+  const appUrl = getConfiguredAppUrl();
+  if (!appUrl) {
+    res.status(503).json({ error: 'APP_URL must be configured as an HTTPS origin for OAuth.' });
+    return;
+  }
+  try {
+    const connection = await createComposioLink(session.userId, authConfigId, `${appUrl}/?connectors=1`);
+    writeAuditEntry({ actor: session.userId, connectorId, action: 'connect', status: 'success' });
+    res.json({ redirectUrl: connection.redirectUrl, requestId: connection.id });
+  } catch (error) {
+    console.error('[Connectors] OAuth link creation failed:', error);
+    writeAuditEntry({ actor: session.userId, connectorId, action: 'connect', status: 'error', detail: 'OAuth link creation failed.' });
+    res.status(502).json({ error: 'Unable to start OAuth connection.' });
+  }
+});
+
+app.post('/api/connectors/disconnect', async (req: Request, res: Response) => {
+  const session = requireConnectorSession(req, res);
+  if (!session || !verifyMutation(req, res, session)) return;
+  const connectorId = req.body?.connector;
+  const accountId = req.body?.accountId;
+  if (!isConnectorId(connectorId) || typeof accountId !== 'string') {
+    res.status(400).json({ error: 'A supported connector and account ID are required.' });
+    return;
+  }
+  try {
+    const toolkit = getComposioToolkit(connectorId);
+    const accounts = await listComposioAccounts(session.userId);
+    if (!toolkit || !accounts.some((account) => account.id === accountId && account.toolkit === toolkit)) {
+      res.status(404).json({ error: 'Connected account was not found for this owner.' });
+      return;
+    }
+    await revokeComposioAccount(accountId);
+    writeAuditEntry({ actor: session.userId, connectorId, action: 'disconnect', status: 'success' });
+    res.json({ success: true });
+  } catch (error) {
+    console.error('[Connectors] Account revoke failed:', error);
+    writeAuditEntry({ actor: session.userId, connectorId, action: 'disconnect', status: 'error', detail: 'Account revocation failed.' });
+    res.status(502).json({ error: 'Unable to revoke the connected account.' });
+  }
+});
+
+app.post('/api/connectors/confirm', async (req: Request, res: Response) => {
+  const session = requireConnectorSession(req, res);
+  if (!session || !verifyMutation(req, res, session)) return;
+  const connectorId = req.body?.connector;
+  if (!isConnectorId(connectorId)) {
+    res.status(400).json({ error: 'A supported connector ID is required.' });
+    return;
+  }
+  const toolkit = getComposioToolkit(connectorId);
+  if (!toolkit || typeof req.body?.toolSlug !== 'string') {
+    res.status(400).json({ error: 'Connector and tool are required.' });
+    return;
+  }
+  try {
+    const tools = await discoverComposioTools(toolkit);
+    const tool = tools.find((candidate) => candidate.slug === req.body.toolSlug);
+    if (!tool || tool.permissionMode !== 'write_enabled') {
+      res.status(400).json({ error: 'Only discovered write-capable tools require confirmation.' });
+      return;
+    }
+    const validation = validateToolArguments(tool, req.body.arguments);
+    if (!validation.valid) {
+      res.status(400).json({ error: validation.error });
+      return;
+    }
+    const action = { connectorId, toolSlug: tool.slug, arguments: req.body.arguments, accountId: req.body.accountId };
+    res.json({ confirmationToken: createConfirmation(session.userId, action), expiresInSeconds: 120 });
+  } catch (error) {
+    console.error('[Connectors] Confirmation preparation failed:', error);
+    res.status(502).json({ error: 'Unable to prepare action confirmation.' });
+  }
+});
+
+app.post('/api/connectors/execute', async (req: Request, res: Response) => {
+  const session = requireConnectorSession(req, res);
+  if (!session || !verifyMutation(req, res, session)) return;
+  const connectorId = req.body?.connector;
+  if (!isConnectorId(connectorId) || typeof req.body?.toolSlug !== 'string' || typeof req.body?.accountId !== 'string') {
+    res.status(400).json({ error: 'Connector, tool slug, and connected account are required.' });
+    return;
+  }
+  try {
+    const toolkit = getComposioToolkit(connectorId);
+    const [accounts, tools] = await Promise.all([listComposioAccounts(session.userId), toolkit ? discoverComposioTools(toolkit) : Promise.resolve([])]);
+    const account = accounts.find((candidate) => candidate.id === req.body.accountId && candidate.toolkit === toolkit && candidate.status === 'ACTIVE');
+    const tool = tools.find((candidate) => candidate.slug === req.body.toolSlug);
+    if (!account || !tool) {
+      res.status(403).json({ error: 'Tool or active connected account is not authorized for this owner.' });
+      return;
+    }
+    const action = { connectorId, toolSlug: tool.slug, arguments: req.body.arguments, accountId: account.id };
+    const confirmed = tool.permissionMode === 'write_enabled'
+      && consumeConfirmation(session.userId, req.body.confirmationToken, action);
+    const result = await executeAuthorizedTool({
+      connectorId,
+      tool,
+      arguments: req.body.arguments,
+      userId: session.userId,
+      connectedAccountId: account.id,
+      identityVerified: true,
+      confirmed,
+      execute: (signal, args) => executeComposioTool(tool, args, session.userId, account.id, signal),
+    });
+    const safeResult = redactSensitiveFields(result);
+    const serialized = JSON.stringify(safeResult ?? null);
+    const evidence = evidenceGateway.ingest({ source: `${toolkit}:${tool.slug}`, sourceType: 'connector', content: serialized });
+    res.json({ result: safeResult, evidence: evidence.evidence });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Connector execution failed.';
+    res.status(message.includes('confirmation') || message.includes('identity') ? 403 : 400).json({ error: message });
+  }
+});
+
+app.get('/api/connectors/audit', (req: Request, res: Response) => {
+  const session = requireConnectorSession(req, res);
+  if (!session) return;
+  res.json({ entries: getAuditEntries().filter((entry) => entry.actor === session.userId) });
 });
 
 app.get('/api/feeds', (req: Request, res: Response) => {
@@ -344,12 +579,19 @@ app.post('/api/chat', async (req: Request, res: Response) => {
       return;
     }
 
+    const requestedConnectors = connectorRequested(prompt);
+    const route = requestedConnectors.length > 1 ? 'multi_connector' : classifyRequest(prompt);
+    const externalRequired = ['external', 'multi_connector', 'hybrid'].includes(route) || requestedConnectors.length > 0;
+    const externalActionRequested = route === 'authorized_action';
+
     const result = await mcalController.executePipeline(
       {
         prompt,
         manualPhase,
         focalParams,
         simulateContradictionTest: !!simulateContradictionTest,
+        externalRequired,
+        externalActionRequested,
       },
       activeFeeds,
       callGemini
@@ -360,6 +602,12 @@ app.post('/api/chat', async (req: Request, res: Response) => {
       reply: result.finalResponse,
       preliminaryReply: result.preliminaryResponse,
       usedLiveGemini: result.usedLiveGemini,
+      connectorRouting: {
+        route,
+        requestedConnectors,
+        externalEvidenceCount: 0,
+        executionEnabled: false,
+      },
       telemetry: {
         // Operational Telemetry
         mcalTelemetry: result.telemetry,
@@ -429,6 +677,75 @@ app.post('/api/chat', async (req: Request, res: Response) => {
     res.status(500).json({ error: error.message || 'Internal MCAL Pipeline Error' });
   }
 });
+
+function resolveConnectorSession(req: Request): ConnectorSession | null {
+  const cookie = req.headers.cookie?.split(';').map((part) => part.trim()).find((part) => part.startsWith('triunity_connector_session='));
+  return connectorAuth.resolve(cookie?.slice('triunity_connector_session='.length));
+}
+
+function requireConnectorSession(req: Request, res: Response): ConnectorSession | null {
+  const session = resolveConnectorSession(req);
+  if (!session) {
+    res.status(401).json({ error: 'Owner login is required.' });
+    return null;
+  }
+  return session;
+}
+
+function verifyMutation(req: Request, res: Response, session: ConnectorSession): boolean {
+  if (!isAllowedOrigin(req)) {
+    res.status(403).json({ error: 'Request origin is not allowed.' });
+    return false;
+  }
+  if (!connectorAuth.verifyCsrf(session, req.get('x-csrf-token'))) {
+    res.status(403).json({ error: 'Invalid or missing CSRF token.' });
+    return false;
+  }
+  return true;
+}
+
+function isAllowedOrigin(req: Request): boolean {
+  const origin = req.get('origin');
+  const appUrl = getConfiguredAppUrl();
+  if (!origin || !appUrl) return false;
+  try {
+    return new URL(origin).origin === appUrl;
+  } catch {
+    return false;
+  }
+}
+
+function getConfiguredAppUrl(): string | null {
+  const configured = process.env.APP_URL;
+  if (!configured) return process.env.NODE_ENV === 'production' ? null : `http://localhost:${PORT}`;
+  try {
+    const url = new URL(configured);
+    const localHttp = url.protocol === 'http:' && (url.hostname === 'localhost' || url.hostname === '127.0.0.1');
+    if (url.protocol !== 'https:' && !localHttp) return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
+
+function buildSessionCookie(value: string, clear = false): string {
+  const secure = getConfiguredAppUrl()?.startsWith('https://') ? '; Secure' : '';
+  const maxAge = clear ? 0 : 8 * 60 * 60;
+  return `triunity_connector_session=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}`;
+}
+
+function redactSensitiveFields(value: unknown): unknown {
+  const sanitize = (entry: unknown, depth: number): unknown => {
+    if (depth > 8) return '[truncated]';
+    if (typeof entry === 'string') return entry.slice(0, 10_000);
+    if (Array.isArray(entry)) return entry.slice(0, 100).map((item) => sanitize(item, depth + 1));
+    if (!entry || typeof entry !== 'object') return entry;
+    return Object.fromEntries(Object.entries(entry).slice(0, 100).map(([key, nested]) =>
+      [/token|secret|password|api[_-]?key/i.test(key) ? '[redacted]' : key, /token|secret|password|api[_-]?key/i.test(key) ? '[redacted]' : sanitize(nested, depth + 1)]
+    ));
+  };
+  return sanitize(value, 0);
+}
 
 // Setup Vite middleware in dev or static files in production
 async function startServer() {

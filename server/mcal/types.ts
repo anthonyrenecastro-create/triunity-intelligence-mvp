@@ -56,6 +56,7 @@ export interface ACRRecord {
   estimatedTokens: number;
   taskObjectives?: string[];
   activeEntities?: string[];
+  evidenceRefs?: string[];
   eulerPhase?: {
     theta: number;
     realWeight: number;
