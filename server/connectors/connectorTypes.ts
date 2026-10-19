@@ -1,4 +1,33 @@
-export type ConnectorId = 'github' | 'google_drive' | 'gmail' | 'research' | 'financial' | 'custom_mcp';
+export type ComposioConnectorId =
+  | 'gmail'
+  | 'slack'
+  | 'discord'
+  | 'microsoft_teams'
+  | 'telegram'
+  | 'whatsapp'
+  | 'google_calendar'
+  | 'google_drive'
+  | 'google_sheets'
+  | 'google_docs'
+  | 'github'
+  | 'gitlab'
+  | 'jira'
+  | 'linear'
+  | 'notion'
+  | 'trello'
+  | 'asana'
+  | 'clickup'
+  | 'airtable'
+  | 'hubspot'
+  | 'salesforce'
+  | 'stripe'
+  | 'shopify'
+  | 'zoom'
+  | 'outlook'
+  | 'zendesk'
+  | 'x';
+
+export type ConnectorId = ComposioConnectorId | 'research' | 'financial' | 'custom_mcp';
 export type ConnectorAvailability = 'available' | 'configured' | 'authenticated' | 'unavailable';
 export type PermissionMode = 'read_only' | 'write_enabled';
 

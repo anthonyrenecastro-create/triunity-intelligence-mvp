@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { classifyRequest, scoreConnector } from '../server/connectors/orchestrator';
+import { classifyRequest, scoreConnector, connectorRequested } from '../server/connectors/orchestrator';
 import { evidenceGateway } from '../server/connectors/evidenceGateway';
 import { validateToolArguments, classifyToolPermission } from '../server/connectors/permissions';
 import { validateMcpEndpoint } from '../server/connectors/mcpClient';
@@ -118,6 +118,15 @@ async function main() {
   assert.equal(listed.find((connector) => connector.id === 'github')?.availability, 'configured');
   assert.equal(listed.find((connector) => connector.id === 'github')?.connected, false);
   assert.equal(listed.find((connector) => connector.id === 'custom_mcp')?.availability, 'available');
+  // 27 Composio connectors + 3 placeholders (research, financial, custom_mcp).
+  const composioListed = listed.filter((connector) => connector.id !== 'research' && connector.id !== 'financial' && connector.id !== 'custom_mcp');
+  assert.equal(composioListed.length, 27);
+  assert.equal(listed.find((connector) => connector.id === 'slack')?.availability, 'available');
+  assert.equal(listed.find((connector) => connector.id === 'notion')?.toolsAvailable, true);
+  // Keyword routing covers the new connectors.
+  assert.ok(connectorRequested('check my slack channels for updates').includes('slack'));
+  assert.ok(connectorRequested('what is on my calendar tomorrow').includes('google_calendar'));
+  assert.ok(connectorRequested('find the stripe invoice').includes('stripe'));
   restore('COMPOSIO_API_KEY', originalApiKey);
   restore('COMPOSIO_AUTH_CONFIG_GITHUB', originalAuthConfig);
   restore('MCP_SERVER_URL', originalMcpUrl);

@@ -1,4 +1,5 @@
 import type { ConnectorId } from './connectorTypes';
+import { COMPOSIO_CONNECTORS, connectorKeywords } from './registry';
 
 export type RequestRoute = 'internal' | 'memory' | 'external' | 'multi_connector' | 'authorized_action' | 'hybrid';
 
@@ -8,8 +9,9 @@ export function classifyRequest(prompt: string): RequestRoute {
     || /\b(please|go ahead and)\s+(create|send|delete|update|push|merge|modify|write|post)\b/.test(text);
   const asksCurrent = /\b(current|latest|today|now|recent|search|research|look up|find)\b/.test(text);
   const asksMemory = /\b(remember|previously|my preference|what did i|last time)\b/.test(text);
-  const connectors = (['github', 'google drive', 'gmail', 'email', 'news', 'market data'] as const)
-    .filter((term) => text.includes(term));
+  const connectors = COMPOSIO_CONNECTORS
+    .filter((definition) => definition.keywords.some((keyword) => text.includes(keyword)))
+    .map((definition) => definition.id);
 
   if (asksAction) return 'authorized_action';
   if (connectors.length > 1) return 'multi_connector';
@@ -38,10 +40,14 @@ export function scoreConnector(input: {
 export function connectorRequested(prompt: string): ConnectorId[] {
   const text = prompt.toLowerCase();
   const matches: ConnectorId[] = [];
-  if (text.includes('github') || text.includes('repository') || text.includes('pull request')) matches.push('github');
-  if (text.includes('drive') || text.includes('document')) matches.push('google_drive');
-  if (text.includes('gmail') || text.includes('email')) matches.push('gmail');
+  for (const definition of COMPOSIO_CONNECTORS) {
+    if (definition.keywords.some((keyword) => text.includes(keyword)) && !matches.includes(definition.id)) {
+      matches.push(definition.id);
+    }
+  }
   if (text.includes('news') || text.includes('research')) matches.push('research');
   if (text.includes('market') || text.includes('stock') || text.includes('price')) matches.push('financial');
   return matches;
 }
+
+export { connectorKeywords };

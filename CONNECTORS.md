@@ -2,7 +2,21 @@
 
 ## Current behavior
 
-The app preserves its existing chat, Gemini, Euler, feed, and MCAL paths. The connector catalog is available at `GET /api/connectors` and `/api/connectors/status`. When configured with a Composio API key, the server can discover GitHub, Google Drive, and Gmail tool schemas through `@composio/core`.
+The app preserves its existing chat, Gemini, Euler, feed, and MCAL paths. The connector catalog is available at `GET /api/connectors` and `/api/connectors/status`. When configured with a Composio API key, the server can discover tool schemas for **27 Composio connectors** through `@composio/core`:
+
+| Category | Connectors |
+|---|---|
+| Communication | Gmail, Slack, Discord, Microsoft Teams, Telegram, WhatsApp |
+| Google Workspace | Google Calendar, Google Drive, Google Sheets, Google Docs |
+| Development | GitHub, GitLab, Jira, Linear |
+| Project management | Notion, Trello, Asana, ClickUp, Airtable |
+| CRM & sales | HubSpot, Salesforce |
+| Commerce & payments | Stripe, Shopify |
+| Meetings | Zoom, Outlook |
+| Support | Zendesk |
+| Social | X (Twitter) |
+
+Each connector needs its own Composio auth-config ID (see `COMPOSIO_AUTH_CONFIG_*` in `.env.example`); unset connectors stay listed but unconfigured.
 
 The optional owner login uses an environment-configured password, HMAC-signed HTTP-only cookies, in-memory expiration, exact-origin checks, and CSRF tokens. The user ID sent to Composio is fixed by server configuration; clients cannot supply it. Account listing and revocation are scoped through Composio's `userIds` filter. This is a single-owner deployment mode, not multi-user authentication: sessions and audit records are in-memory, and restart clears them. Do not expose this mode as a multi-tenant service.
 
@@ -18,9 +32,12 @@ Add these values to the server environment, not browser code:
 
 ```dotenv
 COMPOSIO_API_KEY=...
-COMPOSIO_AUTH_CONFIG_GITHUB=...
-COMPOSIO_AUTH_CONFIG_GOOGLEDRIVE=...
-COMPOSIO_AUTH_CONFIG_GMAIL=...
+# One auth-config ID per connector you intend to link (Composio dashboard):
+# COMPOSIO_AUTH_CONFIG_GMAIL, _SLACK, _DISCORD, _MICROSOFT_TEAMS, _TELEGRAM,
+# _WHATSAPP, _GOOGLECALENDAR, _GOOGLEDRIVE, _GOOGLESHEETS, _GOOGLEDOCS,
+# _GITHUB, _GITLAB, _JIRA, _LINEAR, _NOTION, _TRELLO, _ASANA, _CLICKUP,
+# _AIRTABLE, _HUBSPOT, _SALESFORCE, _STRIPE, _SHOPIFY, _ZOOM, _OUTLOOK,
+# _ZENDESK, _X — see .env.example for the full list.
 COMPOSIO_USER_ID=triunity-owner
 CONNECTOR_ADMIN_PASSWORD=<at least 16 characters>
 CONNECTOR_SESSION_SECRET=<random value with at least 32 characters>
