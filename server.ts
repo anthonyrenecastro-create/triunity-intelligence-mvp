@@ -16,8 +16,17 @@ import { validateToolArguments } from './server/connectors/permissions';
 
 dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// import.meta.url is unavailable when bundled as CJS (e.g. Vercel serverless
+// functions); fall back to the working directory instead of throwing here at
+// import time, which would fail the function invocation.
+const __filename = (() => {
+  try {
+    return fileURLToPath(import.meta.url);
+  } catch {
+    return '';
+  }
+})();
+const __dirname = __filename ? path.dirname(__filename) : process.cwd();
 
 const app = express();
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;

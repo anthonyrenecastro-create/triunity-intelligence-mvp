@@ -9,8 +9,18 @@ import {
   MCALOperationalTelemetry,
 } from './types';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// import.meta.url is unavailable when bundled as CJS (e.g. Vercel serverless
+// functions); fall back to the working directory instead of throwing here at
+// import time, which would fail the function invocation. Disk writes are
+// already best-effort (see ensureDataDir/persistToDisk), so a fallback dir is safe.
+const __filename = (() => {
+  try {
+    return fileURLToPath(import.meta.url);
+  } catch {
+    return '';
+  }
+})();
+const __dirname = __filename ? path.dirname(__filename) : process.cwd();
 const DATA_DIR = path.resolve(__dirname, '../../data');
 const STORE_PATH = path.join(DATA_DIR, 'mcal_store.json');
 
