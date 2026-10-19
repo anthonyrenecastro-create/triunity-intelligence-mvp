@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx tests/mcal.test.ts && tsx tests/connectors.test.ts"
+    "test": "tsx tests/mcal.test.ts && tsx tests/connectors.test.ts && tsx tests/api.test.ts"
   },
   "dependencies": {
     "@composio/core": "^0.25.0",
