@@ -1,6 +1,6 @@
 import { Composio } from '@composio/core';
-import type { ConnectorTool } from './connectorTypes';
-import { classifyToolPermission } from './permissions';
+import type { ConnectorTool } from './connectorTypes.js';
+import { classifyToolPermission } from './permissions.js';
 
 let client: Composio | undefined;
 

@@ -3,7 +3,7 @@ import {
   PreliminarySynthesisResult,
   PCICandidate,
   PKMRecord,
-} from './types';
+} from './types.js';
 
 /**
  * Euler Feedback Calibration Engine

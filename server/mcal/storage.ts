@@ -7,7 +7,7 @@ import {
   RCLEpisode,
   PKMRecord,
   MCALOperationalTelemetry,
-} from './types';
+} from './types.js';
 
 // import.meta.url is unavailable when bundled as CJS (e.g. Vercel serverless
 // functions); fall back to the working directory instead of throwing here at

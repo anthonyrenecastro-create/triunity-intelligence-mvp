@@ -3,16 +3,16 @@ import { createServer as createViteServer } from 'vite';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
-import { mcalController, mcalStorage, predictiveIndex } from './server/mcal/index';
-import { createComposioLink, discoverComposioTools, executeComposioTool, listComposioAccounts, revokeComposioAccount } from './server/connectors/composio';
-import { getAuditEntries, writeAuditEntry } from './server/connectors/auditLogger';
-import { connectorRequested, classifyRequest } from './server/connectors/orchestrator';
-import { getAuthConfigId, isConnectorId, listConnectors, getComposioToolkit } from './server/connectors/registry';
-import { ConnectorAuth, ConnectorSession } from './server/connectors/connectorAuth';
-import { createConfirmation, consumeConfirmation } from './server/connectors/confirmation';
-import { evidenceGateway } from './server/connectors/evidenceGateway';
-import { executeAuthorizedTool } from './server/connectors/toolExecutor';
-import { validateToolArguments } from './server/connectors/permissions';
+import { mcalController, mcalStorage, predictiveIndex } from './server/mcal/index.js';
+import { createComposioLink, discoverComposioTools, executeComposioTool, listComposioAccounts, revokeComposioAccount } from './server/connectors/composio.js';
+import { getAuditEntries, writeAuditEntry } from './server/connectors/auditLogger.js';
+import { connectorRequested, classifyRequest } from './server/connectors/orchestrator.js';
+import { getAuthConfigId, isConnectorId, listConnectors, getComposioToolkit } from './server/connectors/registry.js';
+import { ConnectorAuth, ConnectorSession } from './server/connectors/connectorAuth.js';
+import { createConfirmation, consumeConfirmation } from './server/connectors/confirmation.js';
+import { evidenceGateway } from './server/connectors/evidenceGateway.js';
+import { executeAuthorizedTool } from './server/connectors/toolExecutor.js';
+import { validateToolArguments } from './server/connectors/permissions.js';
 
 dotenv.config();
 

@@ -1,6 +1,6 @@
-import type { ConnectorId, ConnectorTool } from './connectorTypes';
-import { writeAuditEntry } from './auditLogger';
-import { validateToolArguments } from './permissions';
+import type { ConnectorId, ConnectorTool } from './connectorTypes.js';
+import { writeAuditEntry } from './auditLogger.js';
+import { validateToolArguments } from './permissions.js';
 
 const WINDOW_MS = 60_000;
 const MAX_CALLS_PER_WINDOW = 10;

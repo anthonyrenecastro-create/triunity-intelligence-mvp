@@ -1,4 +1,4 @@
-import type { AuditEntry } from './connectorTypes';
+import type { AuditEntry } from './connectorTypes.js';
 
 const MAX_ENTRIES = 200;
 const entries: AuditEntry[] = [];

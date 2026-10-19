@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { EvidenceEnvelope } from './connectorTypes';
+import type { EvidenceEnvelope } from './connectorTypes.js';
 
 export class EvidenceGateway {
   private hashes = new Set<string>();

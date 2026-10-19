@@ -4,7 +4,7 @@ import {
   PKMRecord,
   ACRRecord,
   RCLEpisode,
-} from './types';
+} from './types.js';
 
 /**
  * Predictive Context Index (PCI)

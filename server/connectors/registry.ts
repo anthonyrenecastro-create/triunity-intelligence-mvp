@@ -1,4 +1,4 @@
-import type { ComposioConnectorId, ConnectorId, ConnectorSummary } from './connectorTypes';
+import type { ComposioConnectorId, ConnectorId, ConnectorSummary } from './connectorTypes.js';
 
 export type ConnectorCategory =
   | 'communication'

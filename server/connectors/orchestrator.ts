@@ -1,5 +1,5 @@
-import type { ConnectorId } from './connectorTypes';
-import { COMPOSIO_CONNECTORS, connectorKeywords } from './registry';
+import type { ConnectorId } from './connectorTypes.js';
+import { COMPOSIO_CONNECTORS, connectorKeywords } from './registry.js';
 
 export type RequestRoute = 'internal' | 'memory' | 'external' | 'multi_connector' | 'authorized_action' | 'hybrid';
 

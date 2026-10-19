@@ -1,5 +1,5 @@
 import Ajv from 'ajv';
-import type { ConnectorTool } from './connectorTypes';
+import type { ConnectorTool } from './connectorTypes.js';
 
 const READ_ONLY_ACTION = /(^|[_-])(get|list|search|find|fetch|retrieve|read|query|lookup|check|download|watch|peek)([_-]|$)/i;
 const MAX_ARGUMENT_BYTES = 32_000;

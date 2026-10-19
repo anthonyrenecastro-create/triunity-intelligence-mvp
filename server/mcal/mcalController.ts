@@ -1,6 +1,6 @@
-import { mcalStorage } from './storage';
-import { predictiveIndex } from './pci';
-import { eulerCalibrator } from './calibration';
+import { mcalStorage } from './storage.js';
+import { predictiveIndex } from './pci.js';
+import { eulerCalibrator } from './calibration.js';
 import {
   MCALState,
   PCICandidate,
@@ -9,7 +9,7 @@ import {
   MCALOperationalTelemetry,
   ACRRecord,
   PKMRecord,
-} from './types';
+} from './types.js';
 
 export interface PipelineExecutionOptions {
   prompt: string;
