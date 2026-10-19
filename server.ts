@@ -8,6 +8,7 @@ import { getAuditEntries, writeAuditEntry } from './server/connectors/auditLogge
 import { connectorRequested, classifyRequest } from './server/connectors/orchestrator.js';
 import { getAuthConfigId, isConnectorId, listConnectors, getComposioToolkit } from './server/connectors/registry.js';
 import { ConnectorAuth, ConnectorSession } from './server/connectors/connectorAuth.js';
+import { isAuth0Configured, requireAuth0, auth0UserId } from './server/connectors/auth0.js';
 import { createConfirmation, consumeConfirmation } from './server/connectors/confirmation.js';
 import { evidenceGateway } from './server/connectors/evidenceGateway.js';
 import { executeAuthorizedTool } from './server/connectors/toolExecutor.js';
@@ -140,9 +141,10 @@ app.get('/api/connectors/auth', (req: Request, res: Response) => {
   res.setHeader('Cache-Control', 'no-store');
   res.json({
     configured: connectorAuth.enabled,
+    auth0Configured: isAuth0Configured(),
     authenticated: Boolean(session),
     csrfToken: session?.csrfToken,
-    mode: 'single_owner',
+    mode: isAuth0Configured() ? 'auth0' : 'single_owner',
   });
 });
 
@@ -185,6 +187,34 @@ app.post('/api/connectors/auth/logout', (req: Request, res: Response) => {
   connectorAuth.logout(session);
   res.setHeader('Set-Cookie', buildSessionCookie('', true));
   res.json({ authenticated: false });
+});
+
+// Auth0 login: frontend obtains an Auth0 access token, POSTs it here, and
+// receives a connector session cookie. Replaces the password flow when
+// AUTH0_DOMAIN and AUTH0_AUDIENCE are configured.
+app.post('/api/connectors/auth/auth0', async (req: Request, res: Response) => {
+  if (!isAuth0Configured()) {
+    res.status(503).json({ error: 'Auth0 is not configured. Set AUTH0_DOMAIN and AUTH0_AUDIENCE.' });
+    return;
+  }
+  if (!isAllowedOrigin(req)) {
+    res.status(403).json({ error: 'Request origin is not allowed.' });
+    return;
+  }
+  try {
+    // Validate the Auth0 JWT using the same middleware the protected
+    // routes use, then mint a connector session for the verified user.
+    await new Promise<void>((resolve, reject) => {
+      requireAuth0()(req, res, (err?: unknown) => err ? reject(err) : resolve());
+    });
+    const userId = auth0UserId(req);
+    const { cookieValue, session } = connectorAuth.loginWithUserId(userId);
+    res.setHeader('Set-Cookie', buildSessionCookie(cookieValue));
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ authenticated: true, csrfToken: session.csrfToken, mode: 'auth0', userId });
+  } catch {
+    res.status(401).json({ error: 'Invalid Auth0 token.' });
+  }
 });
 
 app.get('/api/connectors/status', async (req: Request, res: Response) => {

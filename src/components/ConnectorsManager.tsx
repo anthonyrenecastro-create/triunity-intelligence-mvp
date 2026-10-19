@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useAuth0 } from '@auth0/auth0-react';
 import { Cable, CircleAlert, ExternalLink, LockKeyhole, RefreshCw, Search, ShieldCheck, Wrench } from 'lucide-react';
 
 interface Connector {
@@ -30,9 +31,12 @@ interface AuditEvent {
 }
 
 export function ConnectorsManager() {
+  const { isAuthenticated: auth0Authenticated, loginWithRedirect, logout: auth0Logout, getAccessTokenSilently, isLoading: auth0Loading } = useAuth0();
   const [connectors, setConnectors] = useState<Connector[]>([]);
   const [tools, setTools] = useState<Record<string, ConnectorTool[]>>({});
   const [authConfigured, setAuthConfigured] = useState(false);
+  const [auth0Configured, setAuth0Configured] = useState(false);
+  const [authMode, setAuthMode] = useState('single_owner');
   const [authenticated, setAuthenticated] = useState(false);
   const [csrfToken, setCsrfToken] = useState('');
   const [password, setPassword] = useState('');
@@ -67,6 +71,8 @@ export function ConnectorsManager() {
         const response = await fetch('/api/connectors/auth');
         const data = await response.json();
         setAuthConfigured(Boolean(data.configured));
+        setAuth0Configured(Boolean(data.auth0Configured));
+        setAuthMode(data.mode || 'single_owner');
         setAuthenticated(Boolean(data.authenticated));
         setCsrfToken(data.csrfToken || '');
       } catch {
@@ -97,6 +103,31 @@ export function ConnectorsManager() {
     }
   };
 
+  const loginWithAuth0 = async () => {
+    setNotice('');
+    try {
+      const token = await getAccessTokenSilently();
+      const response = await fetch('/api/connectors/auth/auth0', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Auth0 login failed.');
+      setAuthenticated(true);
+      setCsrfToken(data.csrfToken);
+      await refresh();
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Auth0 login failed.');
+    }
+  };
+
+  // When Auth0 redirect completes, exchange the token for a connector session.
+  useEffect(() => {
+    if (auth0Authenticated && auth0Configured && !authenticated && !auth0Loading) {
+      void loginWithAuth0();
+    }
+  }, [auth0Authenticated, auth0Configured, authenticated, auth0Loading]);
+
   const logout = async () => {
     try {
       await fetch('/api/connectors/auth/logout', { method: 'POST', headers: { 'X-CSRF-Token': csrfToken } });
@@ -105,6 +136,9 @@ export function ConnectorsManager() {
       setCsrfToken('');
       setConnectors([]);
       setTools({});
+      if (auth0Authenticated) {
+        auth0Logout({ logoutParams: { returnTo: window.location.origin } });
+      }
     }
   };
 
@@ -229,16 +263,25 @@ export function ConnectorsManager() {
         </div>
       </header>
 
-      {!authConfigured ? (
+      {!authConfigured && !auth0Configured ? (
         <div role="status" className="flex items-start gap-3 border-l-2 border-amber-400 bg-amber-950/20 px-4 py-3 text-sm text-amber-100">
           <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-          <p>Owner login is not configured. Set a 16+ character CONNECTOR_ADMIN_PASSWORD and 32+ character CONNECTOR_SESSION_SECRET on the server.</p>
+          <p>Owner login is not configured. Set AUTH0_DOMAIN and AUTH0_AUDIENCE on the server for Auth0 login.</p>
         </div>
       ) : !authenticated ? (
-        <form onSubmit={login} className="flex max-w-xl flex-wrap items-end gap-3 border-b border-slate-800 pb-5">
-          <label className="flex-1 text-xs text-slate-300">Owner password<input type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-1 block w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-cyan-400" /></label>
-          <button className="rounded-md bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400">Sign in</button>
-        </form>
+        auth0Configured ? (
+          <div className="flex max-w-xl flex-wrap items-center gap-3 border-b border-slate-800 pb-5">
+            <button onClick={() => void loginWithRedirect()} disabled={auth0Loading} className="rounded-md bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400 disabled:opacity-50">
+              {auth0Loading ? 'Loading…' : 'Sign in with Auth0'}
+            </button>
+            <p className="text-xs text-slate-400">Secure login via your Auth0 tenant.</p>
+          </div>
+        ) : (
+          <form onSubmit={login} className="flex max-w-xl flex-wrap items-end gap-3 border-b border-slate-800 pb-5">
+            <label className="flex-1 text-xs text-slate-300">Owner password<input type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-1 block w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-cyan-400" /></label>
+            <button className="rounded-md bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400">Sign in</button>
+          </form>
+        )
       ) : (
         <div role="status" className="flex items-start gap-3 border-l-2 border-emerald-400 bg-emerald-950/20 px-4 py-3 text-sm text-emerald-100">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />

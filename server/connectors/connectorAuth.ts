@@ -72,6 +72,31 @@ export class ConnectorAuth {
     this.sessions.delete(session.id);
   }
 
+  /**
+   * Create a session for a pre-verified user ID (e.g. from Auth0).
+   * The caller must have already verified the user's identity.
+   */
+  public loginWithUserId(userId: string): { cookieValue: string; session: ConnectorSession } {
+    if (!this.enabled) throw new Error('Owner authentication is not configured.');
+    if (!userId || typeof userId !== 'string') throw new Error('Invalid user ID.');
+
+    this.pruneExpired();
+    if (this.sessions.size >= MAX_SESSIONS) {
+      const oldestSession = this.sessions.keys().next().value;
+      if (oldestSession) this.sessions.delete(oldestSession);
+    }
+
+    const id = randomBytes(32).toString('base64url');
+    const session: ConnectorSession = {
+      id,
+      userId,
+      csrfToken: randomBytes(32).toString('base64url'),
+      expiresAt: Date.now() + SESSION_TTL_MS,
+    };
+    this.sessions.set(id, session);
+    return { cookieValue: `${id}.${this.sign(id)}`, session: { ...session } };
+  }
+
   private sign(id: string): string {
     return createHmac('sha256', this.config.sessionSecret!).update(id).digest('base64url');
   }

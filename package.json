@@ -13,6 +13,7 @@
     "test": "tsx tests/mcal.test.ts && tsx tests/connectors.test.ts && tsx tests/api.test.ts"
   },
   "dependencies": {
+    "@auth0/auth0-react": "^2.28.2",
     "@composio/core": "^0.25.0",
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
@@ -20,6 +21,7 @@
     "ajv": "^8.20.0",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
+    "express-oauth2-jwt-bearer": "^1.11.0",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "react": "^19.0.1",
