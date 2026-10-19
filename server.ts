@@ -2,7 +2,7 @@ import express, { Request, Response } from 'express';
 import { createServer as createViteServer } from 'vite';
 import dotenv from 'dotenv';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import { mcalController, mcalStorage, predictiveIndex } from './server/mcal/index';
 import { createComposioLink, discoverComposioTools, executeComposioTool, listComposioAccounts, revokeComposioAccount } from './server/connectors/composio';
 import { getAuditEntries, writeAuditEntry } from './server/connectors/auditLogger';
@@ -769,6 +769,23 @@ async function startServer() {
   });
 }
 
-startServer().catch(err => {
-  console.error('Failed to start server:', err);
-});
+// Exported for serverless adapters (e.g. Vercel's api/index.ts), which mount
+// the Express app directly instead of starting a standalone HTTP server.
+export default app;
+
+// Only auto-start the standalone server when this file is executed directly
+// (npm run dev / npm start). Imported as a module (serverless, tests), it
+// must not call app.listen().
+const isMainModule = (() => {
+  try {
+    return !!process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+  } catch {
+    return false;
+  }
+})();
+
+if (isMainModule) {
+  startServer().catch(err => {
+    console.error('Failed to start server:', err);
+  });
+}
