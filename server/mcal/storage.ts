@@ -129,8 +129,14 @@ export class MCALStorage {
   }
 
   private ensureDataDir() {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+    // Vercel serverless functions have a read-only filesystem (except /tmp):
+    // degrade to in-memory state instead of crashing at import time.
+    try {
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true });
+      }
+    } catch (err) {
+      console.warn('[MCALStorage] Warning: data dir not writable, using in-memory state:', (err as Error).message);
     }
   }
 
