@@ -1,0 +1,521 @@
+{
+  "acr": [
+    {
+      "role": "user",
+      "content": "Detailed dialogue turn 4: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 4: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 4: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.",
+      "timestamp": "2026-10-19T10:57:42.309Z",
+      "id": "acr-1792407462309-hye5i",
+      "estimatedTokens": 108
+    },
+    {
+      "role": "assistant",
+      "content": "Detailed dialogue turn 5: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 5: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 5: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.",
+      "timestamp": "2026-10-19T10:57:42.310Z",
+      "id": "acr-1792407462310-rb6h9",
+      "estimatedTokens": 108
+    },
+    {
+      "role": "user",
+      "content": "Detailed dialogue turn 6: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 6: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 6: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.",
+      "timestamp": "2026-10-19T10:57:42.310Z",
+      "id": "acr-1792407462310-s004q",
+      "estimatedTokens": 108
+    },
+    {
+      "role": "assistant",
+      "content": "Detailed dialogue turn 7: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 7: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 7: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.",
+      "timestamp": "2026-10-19T10:57:42.310Z",
+      "id": "acr-1792407462310-956r1",
+      "estimatedTokens": 108
+    },
+    {
+      "role": "user",
+      "content": "How does Bitcoin maintain monetary scarcity?",
+      "timestamp": "2026-10-19T10:57:42.313Z",
+      "taskObjectives": [
+        "Conceptual explanation"
+      ],
+      "activeEntities": [
+        "Bitcoin"
+      ],
+      "eulerPhase": {
+        "theta": 45,
+        "realWeight": 0.707,
+        "imagWeight": 0.707
+      },
+      "id": "acr-1792407462313-6dryl",
+      "estimatedTokens": 11
+    },
+    {
+      "role": "assistant",
+      "content": "Bitcoin operates on a proof-of-work mechanism with a strict 21 million supply limit. It maintains decentralization through cryptographic proof.",
+      "timestamp": "2026-10-19T10:57:42.313Z",
+      "eulerPhase": {
+        "theta": 27,
+        "realWeight": 0.8910065241883679,
+        "imagWeight": 0.45399049973954675
+      },
+      "id": "acr-1792407462313-m2dd5",
+      "estimatedTokens": 36
+    },
+    {
+      "role": "user",
+      "content": "Tell me about an unknown topic with zero priors",
+      "timestamp": "2026-10-19T10:57:42.316Z",
+      "taskObjectives": [],
+      "activeEntities": [
+        "Tell"
+      ],
+      "eulerPhase": {
+        "theta": 45,
+        "realWeight": 0.707,
+        "imagWeight": 0.707
+      },
+      "id": "acr-1792407462316-svx2d",
+      "estimatedTokens": 12
+    },
+    {
+      "role": "assistant",
+      "content": "Synthesizing current working context with evidence ([PKM: Working Context (user)]): The key factor is balancing verified empirical metrics with adaptive strategic elasticity.",
+      "timestamp": "2026-10-19T10:57:42.316Z",
+      "eulerPhase": {
+        "theta": 45,
+        "realWeight": 0.7071067811865476,
+        "imagWeight": 0.7071067811865475
+      },
+      "id": "acr-1792407462316-bin3h",
+      "estimatedTokens": 44
+    },
+    {
+      "role": "user",
+      "content": "Tell me about Bitcoin supply and consensus mechanics.",
+      "timestamp": "2026-10-19T11:03:06.204Z",
+      "taskObjectives": [],
+      "activeEntities": [
+        "Tell",
+        "Bitcoin"
+      ],
+      "eulerPhase": {
+        "theta": 45,
+        "realWeight": 0.707,
+        "imagWeight": 0.707
+      },
+      "id": "acr-1792407786204-7e7vs",
+      "estimatedTokens": 14
+    },
+    {
+      "role": "assistant",
+      "content": "It's a great question to dive into the core mechanics of Bitcoin! Let's clarify its supply and consensus, as there were a few conflicting points in the preliminary draft.\n\nHere's the definitive breakdown:\n\n1.  **Bitcoin's Supply Mechanics:**\n    Bitcoin operates on a **strictly limited supply model**, with a hard cap of **21 million units** ever to be created. This is a fundamental design feature, not an unlimited model. New bitcoins are introduced into the system through a process called \"mining,\" where miners are rewarded",
+      "timestamp": "2026-10-19T11:03:06.205Z",
+      "eulerPhase": {
+        "theta": 27,
+        "realWeight": 0.8910065241883679,
+        "imagWeight": 0.45399049973954675
+      },
+      "id": "acr-1792407786205-1d0kw",
+      "estimatedTokens": 133
+    },
+    {
+      "role": "user",
+      "content": "What are the main advantages of parabolic focusing over standard attention in multi-feed architectures?",
+      "timestamp": "2026-10-19T11:03:19.566Z",
+      "taskObjectives": [],
+      "activeEntities": [],
+      "eulerPhase": {
+        "theta": 45,
+        "realWeight": 0.707,
+        "imagWeight": 0.707
+      },
+      "id": "acr-1792407799566-fpn0s",
+      "estimatedTokens": 26
+    },
+    {
+      "role": "assistant",
+      "content": "Based on the provided architectural index and telemetry, the main advantages of parabolic focusing (parabolic focal collimation) over standard scaled dot-product attention in multi-feed architectures include:\n\n1. **Reduction of Hallucination and Semantic Drift**\n   - Standard scaled dot-product attention models (Vaswani et al.) often suffer from dispersion across wide contexts. Parabolic focal collimation in continuous attention networks concentrates attention weight onto coherent signal paths, directly mitigating drift and reducing hallucination.\n\n2. **Effective Collimation Across Disparate Data Streams**\n   - In multi-feed environments (such as balancing concurrent vertical macro streams and horizontal lateral inputs), parabolic focusing optics work in tandem with active calibration (e.g., MCAL) to bring parallel or multi-source information into a unified, coherent focus without cross-feed interference or dilution.\n\n3. **Governed Balancing of Real-Time Feeds**\n   - Paired with governor systems (such as the Euler Governor operating at $\\theta = 45^\\circ$, where $\\cos \\theta = \\sin \\theta = 0.707$), parabolic optics facilitate an even, calibrated convergence between distinct modalities or live data feeds.\n\n*Note on Technical Limitations:* While the current factual evidence confirms that parabolic collimation significantly reduces hallucination and drift relative to standard attention, specific mathematical throughput benchmarks and asymptotic complexity comparisons are not explicitly detailed in the retrieved index.",
+      "timestamp": "2026-10-19T11:03:19.566Z",
+      "eulerPhase": {
+        "theta": 45,
+        "realWeight": 0.7071067811865476,
+        "imagWeight": 0.7071067811865475
+      },
+      "id": "acr-1792407799566-vj2lu",
+      "estimatedTokens": 386
+    },
+    {
+      "role": "user",
+      "content": "Explain Bitcoin consensus, block structure, and total supply.",
+      "timestamp": "2026-10-19T11:07:43.266Z",
+      "taskObjectives": [
+        "Conceptual explanation"
+      ],
+      "activeEntities": [
+        "Explain",
+        "Bitcoin"
+      ],
+      "eulerPhase": {
+        "theta": 45,
+        "realWeight": 0.707,
+        "imagWeight": 0.707
+      },
+      "id": "acr-1792408063266-se5gs",
+      "estimatedTokens": 16
+    },
+    {
+      "role": "assistant",
+      "content": "It's a great question to dive into the core mechanics of Bitcoin, and I appreciate you asking for clarification! There were indeed a few conflicting points in the preliminary draft, but let's",
+      "timestamp": "2026-10-19T11:07:43.267Z",
+      "eulerPhase": {
+        "theta": 27,
+        "realWeight": 0.8910065241883679,
+        "imagWeight": 0.45399049973954675
+      },
+      "id": "acr-1792408063267-39ozy",
+      "estimatedTokens": 48
+    },
+    {
+      "role": "user",
+      "content": "Detailed dialogue turn 0: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 0: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 0: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.",
+      "timestamp": "2026-10-19T11:08:47.908Z",
+      "id": "acr-1792408127908-014q8",
+      "estimatedTokens": 108
+    },
+    {
+      "role": "assistant",
+      "content": "Detailed dialogue turn 1: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 1: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 1: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.",
+      "timestamp": "2026-10-19T11:08:47.909Z",
+      "id": "acr-1792408127909-kxcek",
+      "estimatedTokens": 108
+    },
+    {
+      "role": "user",
+      "content": "Detailed dialogue turn 2: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 2: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 2: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.",
+      "timestamp": "2026-10-19T11:08:47.909Z",
+      "id": "acr-1792408127909-lz2fq",
+      "estimatedTokens": 108
+    },
+    {
+      "role": "assistant",
+      "content": "Detailed dialogue turn 3: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 3: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 3: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.",
+      "timestamp": "2026-10-19T11:08:47.910Z",
+      "id": "acr-1792408127910-hmvl3",
+      "estimatedTokens": 108
+    },
+    {
+      "role": "user",
+      "content": "Detailed dialogue turn 4: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 4: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 4: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.",
+      "timestamp": "2026-10-19T11:08:47.911Z",
+      "id": "acr-1792408127911-vl1fn",
+      "estimatedTokens": 108
+    },
+    {
+      "role": "assistant",
+      "content": "Detailed dialogue turn 5: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 5: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 5: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.",
+      "timestamp": "2026-10-19T11:08:47.911Z",
+      "id": "acr-1792408127911-l2k80",
+      "estimatedTokens": 108
+    },
+    {
+      "role": "user",
+      "content": "Detailed dialogue turn 6: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 6: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 6: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.",
+      "timestamp": "2026-10-19T11:08:47.912Z",
+      "id": "acr-1792408127912-56ivp",
+      "estimatedTokens": 108
+    },
+    {
+      "role": "assistant",
+      "content": "Detailed dialogue turn 7: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 7: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.Detailed dialogue turn 7: Discussing macroeconomic interest rate trajectory and yield curve inversions with Federal Reserve policy implications.",
+      "timestamp": "2026-10-19T11:08:47.912Z",
+      "id": "acr-1792408127912-e23yr",
+      "estimatedTokens": 108
+    },
+    {
+      "role": "user",
+      "content": "How does Bitcoin maintain monetary scarcity?",
+      "timestamp": "2026-10-19T11:08:47.958Z",
+      "taskObjectives": [
+        "Conceptual explanation"
+      ],
+      "activeEntities": [
+        "Bitcoin"
+      ],
+      "eulerPhase": {
+        "theta": 45,
+        "realWeight": 0.707,
+        "imagWeight": 0.707
+      },
+      "id": "acr-1792408127958-rvptn",
+      "estimatedTokens": 11
+    },
+    {
+      "role": "assistant",
+      "content": "Bitcoin operates on a proof-of-work mechanism with a strict 21 million supply limit. It maintains decentralization through cryptographic proof.",
+      "timestamp": "2026-10-19T11:08:47.959Z",
+      "eulerPhase": {
+        "theta": 27,
+        "realWeight": 0.8910065241883679,
+        "imagWeight": 0.45399049973954675
+      },
+      "id": "acr-1792408127959-yy4w4",
+      "estimatedTokens": 36
+    },
+    {
+      "role": "user",
+      "content": "Tell me about an unknown topic with zero priors",
+      "timestamp": "2026-10-19T11:08:47.963Z",
+      "taskObjectives": [],
+      "activeEntities": [
+        "Tell"
+      ],
+      "eulerPhase": {
+        "theta": 45,
+        "realWeight": 0.707,
+        "imagWeight": 0.707
+      },
+      "id": "acr-1792408127963-voo2q",
+      "estimatedTokens": 12
+    },
+    {
+      "role": "assistant",
+      "content": "Synthesizing current working context with evidence ([PKM: Working Context (user)], [PKM: Episode rcl-1792408127915]): The key factor is balancing verified empirical metrics with adaptive strategic elasticity.",
+      "timestamp": "2026-10-19T11:08:47.963Z",
+      "eulerPhase": {
+        "theta": 45,
+        "realWeight": 0.7071067811865476,
+        "imagWeight": 0.7071067811865475
+      },
+      "id": "acr-1792408127963-cutfd",
+      "estimatedTokens": 52
+    }
+  ],
+  "rcl": [
+    {
+      "id": "rcl-1792408127959",
+      "timestamp": "2026-10-19T11:08:47.959Z",
+      "sourceMessageRange": {
+        "startId": "acr-1792407462309-d0bbq",
+        "endId": "acr-1792407462309-2fof8",
+        "messageCount": 4
+      },
+      "summary": "Compressed exchange of 4 turns: [USER]: Detailed dialogue turn 0: Discussing macroeconomic interest rate trajectory and yield curve inversio... | [ASSISTANT]: Detailed dialogue turn 1: Discussing macroeconomic interest rate trajectory and yield curve inversio... | [USER]: Detailed dialogue turn 2: Discussing macroeconomic interest rate trajectory and yield curve inversio... | [ASSISTANT]: Detailed dialogue turn 3: Discussing macroeconomic interest rate trajectory and yield curve inversio...",
+      "keyDecisions": [
+        "Displaced working dialogue compressed into episodic history to maintain token budget."
+      ],
+      "unresolvedQuestions": [],
+      "feedDeltas": [
+        "Token reclamation: 432 -> 124 tokens (ratio: 0.29)"
+      ],
+      "compressionRatio": 0.29,
+      "reintroducedCount": 0
+    },
+    {
+      "id": "rcl-1792408127915",
+      "timestamp": "2026-10-19T11:08:47.915Z",
+      "sourceMessageRange": {
+        "startId": "acr-1792407426674-44rbb",
+        "endId": "acr-1792407426677-q6y2u",
+        "messageCount": 4
+      },
+      "summary": "Compressed exchange of 4 turns: [USER]: How does Bitcoin maintain monetary scarcity?... | [ASSISTANT]: Bitcoin operates on a proof-of-work mechanism with a strict 21 million supply limit. It maintains de... | [USER]: Tell me about an unknown topic with zero priors... | [ASSISTANT]: Synthesizing current working context with evidence (baseline): The key factor is balancing verified ...",
+      "keyDecisions": [
+        "Displaced working dialogue compressed into episodic history to maintain token budget."
+      ],
+      "unresolvedQuestions": [],
+      "feedDeltas": [
+        "Token reclamation: 98 -> 97 tokens (ratio: 0.99)"
+      ],
+      "compressionRatio": 0.99,
+      "reintroducedCount": 0
+    },
+    {
+      "id": "rcl-1792407462310",
+      "timestamp": "2026-10-19T10:57:42.310Z",
+      "sourceMessageRange": {
+        "startId": "acr-1792407426670-hs5xg",
+        "endId": "acr-1792407426671-ijqa8",
+        "messageCount": 4
+      },
+      "summary": "Compressed exchange of 4 turns: [USER]: Detailed dialogue turn 4: Discussing macroeconomic interest rate trajectory and yield curve inversio... | [ASSISTANT]: Detailed dialogue turn 5: Discussing macroeconomic interest rate trajectory and yield curve inversio... | [USER]: Detailed dialogue turn 6: Discussing macroeconomic interest rate trajectory and yield curve inversio... | [ASSISTANT]: Detailed dialogue turn 7: Discussing macroeconomic interest rate trajectory and yield curve inversio...",
+      "keyDecisions": [
+        "Displaced working dialogue compressed into episodic history to maintain token budget."
+      ],
+      "unresolvedQuestions": [],
+      "feedDeltas": [
+        "Token reclamation: 432 -> 124 tokens (ratio: 0.29)"
+      ],
+      "compressionRatio": 0.29,
+      "reintroducedCount": 0
+    },
+    {
+      "id": "rcl-1792407426671",
+      "timestamp": "2026-10-19T10:57:06.671Z",
+      "sourceMessageRange": {
+        "startId": "acr-1792407426670-xwpyz",
+        "endId": "acr-1792407426670-2d8wm",
+        "messageCount": 4
+      },
+      "summary": "Compressed exchange of 4 turns: [USER]: Detailed dialogue turn 0: Discussing macroeconomic interest rate trajectory and yield curve inversio... | [ASSISTANT]: Detailed dialogue turn 1: Discussing macroeconomic interest rate trajectory and yield curve inversio... | [USER]: Detailed dialogue turn 2: Discussing macroeconomic interest rate trajectory and yield curve inversio... | [ASSISTANT]: Detailed dialogue turn 3: Discussing macroeconomic interest rate trajectory and yield curve inversio...",
+      "keyDecisions": [
+        "Displaced working dialogue compressed into episodic history to maintain token budget."
+      ],
+      "unresolvedQuestions": [],
+      "feedDeltas": [
+        "Token reclamation: 432 -> 124 tokens (ratio: 0.29)"
+      ],
+      "compressionRatio": 0.29,
+      "reintroducedCount": 0
+    },
+    {
+      "id": "rcl-init-0",
+      "timestamp": "2026-10-19T10:57:06.658Z",
+      "sourceMessageRange": {
+        "startId": "genesis-0",
+        "endId": "genesis-1",
+        "messageCount": 2
+      },
+      "summary": "System initialized MCAL active ledger. Calibrated baseline epistemics and continuous feed synchronization.",
+      "keyDecisions": [
+        "Activated Euler Identity phase governor",
+        "Established dual parabolic macro and lateral collimation targets"
+      ],
+      "unresolvedQuestions": [],
+      "feedDeltas": [
+        "Synchronized initial baseline across Finance, News, Sports, Academic, Shopping feeds."
+      ],
+      "compressionRatio": 0.2,
+      "reintroducedCount": 0
+    }
+  ],
+  "pkm": [
+    {
+      "id": "pkm-1",
+      "category": "entity",
+      "key": "BTC",
+      "value": "Bitcoin: Benchmark proof-of-work decentralized asset with strict 21M supply cap.",
+      "relationSubject": "BTC",
+      "relationPredicate": "isStoreOfValue",
+      "relationObject": "CryptoEconomy",
+      "retrievalRelevance": 0.95,
+      "sourceReliability": 0.98,
+      "factualVerification": 0.99,
+      "provenance": "verified_fact",
+      "status": "active",
+      "lastVerifiedAt": "2026-10-19T10:57:06.658Z",
+      "createdAt": "2026-10-19T10:57:06.658Z",
+      "accessCount": 16
+    },
+    {
+      "id": "pkm-2",
+      "category": "entity",
+      "key": "NVDA",
+      "value": "NVIDIA: Dominant enterprise AI accelerated compute, GPU architecture, and CUDA ecosystem vendor.",
+      "relationSubject": "NVDA",
+      "relationPredicate": "dominatesMarket",
+      "relationObject": "AI_Hardware",
+      "retrievalRelevance": 0.92,
+      "sourceReliability": 0.96,
+      "factualVerification": 0.98,
+      "provenance": "verified_fact",
+      "status": "active",
+      "lastVerifiedAt": "2026-10-19T10:57:06.658Z",
+      "createdAt": "2026-10-19T10:57:06.658Z",
+      "accessCount": 9
+    },
+    {
+      "id": "pkm-3",
+      "category": "academic",
+      "key": "Attention Mechanisms",
+      "value": "Vaswani et al. scaled dot-product attention; modern continuous attention networks utilize parabolic focal collimation to reduce hallucination.",
+      "relationSubject": "ContinuousAttention",
+      "relationPredicate": "reducesDrift",
+      "relationObject": "LLM_Hallucination",
+      "retrievalRelevance": 0.88,
+      "sourceReliability": 0.95,
+      "factualVerification": 0.94,
+      "provenance": "verified_fact",
+      "status": "active",
+      "lastVerifiedAt": "2026-10-19T10:57:06.658Z",
+      "createdAt": "2026-10-19T10:57:06.658Z",
+      "accessCount": 7
+    },
+    {
+      "id": "pkm-4",
+      "category": "market",
+      "key": "Fed Policy Benchmark",
+      "value": "Federal Reserve rate expectations benchmarked near 4.25%-4.50%, influencing tech valuations and debt yields.",
+      "relationSubject": "FedInterestRate",
+      "relationPredicate": "impacts",
+      "relationObject": "10Y_TreasuryYield",
+      "retrievalRelevance": 0.85,
+      "sourceReliability": 0.92,
+      "factualVerification": 0.91,
+      "provenance": "verified_fact",
+      "status": "active",
+      "lastVerifiedAt": "2026-10-19T10:57:06.658Z",
+      "createdAt": "2026-10-19T10:57:06.658Z",
+      "accessCount": 5
+    },
+    {
+      "id": "pkm-5",
+      "category": "preference",
+      "key": "Triunity Operational Stance",
+      "value": "Conversational persona augmented by backend Euler Governor e^{ix}=cos(x)+i*sin(x), Dual Parabolic Optics, and MCAL active calibration.",
+      "retrievalRelevance": 0.99,
+      "sourceReliability": 0.99,
+      "factualVerification": 0.99,
+      "provenance": "verified_fact",
+      "status": "active",
+      "lastVerifiedAt": "2026-10-19T10:57:06.658Z",
+      "createdAt": "2026-10-19T10:57:06.658Z",
+      "accessCount": 16
+    }
+  ],
+  "pciStats": {
+    "totalSearches": 9,
+    "averagePrecision": 0.45,
+    "lastEvaluationAt": "2026-10-19T11:08:47.964Z"
+  },
+  "latestTelemetry": {
+    "promptIntakeMs": 1,
+    "pciRetrievalMs": 1,
+    "preliminarySynthesisMs": 1,
+    "eulerCalibrationMs": 1,
+    "finalSynthesisMs": 1,
+    "totalPipelineMs": 3,
+    "acrTokenUtilization": 2133,
+    "acrTokenBudget": 3500,
+    "rclCompressionEvents": 5,
+    "pkmTotalRecords": 5,
+    "pciCandidatesPredicted": 2,
+    "pciMemoriesCited": 2,
+    "pciPrecision": 1,
+    "pciOmissionRate": 0,
+    "preliminaryDraftTokens": 52,
+    "finalDraftTokens": 52,
+    "preliminaryToFinalRevisionDiff": {
+      "hadRevisions": false,
+      "contradictionsResolved": 0,
+      "addedContextCount": 0,
+      "summary": "Stage D preliminary draft fully verified against PKM without divergence."
+    },
+    "eulerCalibrationEvent": {
+      "stage": "EULER_FEEDBACK_CALIBRATION",
+      "timestamp": "2026-10-19T11:08:47.963Z",
+      "memoryIncorporated": true,
+      "contradictionsDetected": false,
+      "contradictionDetails": [],
+      "omittedCrucialContext": [],
+      "evidenceCoverageSufficient": true,
+      "evidenceCoverageScore": 0.85,
+      "pciPrecisionScore": 1,
+      "calibrationInstructions": [
+        "ACKNOWLEDGE UNCERTAINTIES: Do not invent missing facts; transparently acknowledge incomplete data.",
+        "PRELIMINARY VERIFIED: Evidence coverage sufficient, no contradictions detected."
+      ],
+      "originalTheta": 45,
+      "calibratedTheta": 45,
+      "deltaTheta": 0,
+      "requireSecondPass": false
+    },
+    "modelUsed": "MCAL Synthetic Cognition Engine"
+  }
+}
