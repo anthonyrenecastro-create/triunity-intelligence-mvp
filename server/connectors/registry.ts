@@ -42,7 +42,6 @@ export const COMPOSIO_CONNECTORS: ConnectorDefinition[] = [
   { id: 'slack', name: 'Slack', description: 'Channel messages, threads, and workspace search.', category: 'communication', toolkit: 'slack', authConfigEnv: 'COMPOSIO_AUTH_CONFIG_SLACK', keywords: ['slack', 'channel', 'workspace chat'] },
   { id: 'discord', name: 'Discord', description: 'Server channels, messages, and community updates.', category: 'communication', toolkit: 'discord', authConfigEnv: 'COMPOSIO_AUTH_CONFIG_DISCORD', keywords: ['discord', 'server chat'] },
   { id: 'microsoft_teams', name: 'Microsoft Teams', description: 'Teams chats, channels, and meeting notes.', category: 'communication', toolkit: 'microsoft_teams', authConfigEnv: 'COMPOSIO_AUTH_CONFIG_MICROSOFT_TEAMS', keywords: ['teams', 'microsoft teams', 'msteams'] },
-  { id: 'telegram', name: 'Telegram', description: 'Bot messages, channels, and group updates.', category: 'communication', toolkit: 'telegram', authConfigEnv: 'COMPOSIO_AUTH_CONFIG_TELEGRAM', keywords: ['telegram'] },
   { id: 'whatsapp', name: 'WhatsApp', description: 'Business messages and conversation threads.', category: 'communication', toolkit: 'whatsapp', authConfigEnv: 'COMPOSIO_AUTH_CONFIG_WHATSAPP', keywords: ['whatsapp'] },
   // Google Workspace
   { id: 'google_calendar', name: 'Google Calendar', description: 'Events, scheduling, and availability lookup.', category: 'google_workspace', toolkit: 'google_calendar', authConfigEnv: 'COMPOSIO_AUTH_CONFIG_GOOGLECALENDAR', keywords: ['calendar', 'schedule', 'meeting', 'event', 'availability'] },

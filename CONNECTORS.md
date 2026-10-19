@@ -6,7 +6,7 @@ The app preserves its existing chat, Gemini, Euler, feed, and MCAL paths. The co
 
 | Category | Connectors |
 |---|---|
-| Communication | Gmail, Slack, Discord, Microsoft Teams, Telegram, WhatsApp |
+| Communication | Gmail, Slack, Discord, Microsoft Teams, WhatsApp |
 | Google Workspace | Google Calendar, Google Drive, Google Sheets, Google Docs |
 | Development | GitHub, GitLab, Jira, Linear |
 | Project management | Notion, Trello, Asana, ClickUp, Airtable |

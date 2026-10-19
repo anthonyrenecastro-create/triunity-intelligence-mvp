@@ -118,9 +118,9 @@ async function main() {
   assert.equal(listed.find((connector) => connector.id === 'github')?.availability, 'configured');
   assert.equal(listed.find((connector) => connector.id === 'github')?.connected, false);
   assert.equal(listed.find((connector) => connector.id === 'custom_mcp')?.availability, 'available');
-  // 27 Composio connectors + 3 placeholders (research, financial, custom_mcp).
+  // 26 Composio connectors + 3 placeholders (research, financial, custom_mcp).
   const composioListed = listed.filter((connector) => connector.id !== 'research' && connector.id !== 'financial' && connector.id !== 'custom_mcp');
-  assert.equal(composioListed.length, 27);
+  assert.equal(composioListed.length, 26);
   assert.equal(listed.find((connector) => connector.id === 'slack')?.availability, 'available');
   assert.equal(listed.find((connector) => connector.id === 'notion')?.toolsAvailable, true);
   // Keyword routing covers the new connectors.

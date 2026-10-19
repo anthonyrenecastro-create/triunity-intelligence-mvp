@@ -3,7 +3,6 @@ export type ComposioConnectorId =
   | 'slack'
   | 'discord'
   | 'microsoft_teams'
-  | 'telegram'
   | 'whatsapp'
   | 'google_calendar'
   | 'google_drive'
