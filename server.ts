@@ -744,8 +744,18 @@ function verifyMutation(req: Request, res: Response, session: ConnectorSession):
 
 function isAllowedOrigin(req: Request): boolean {
   const origin = req.get('origin');
+  if (!origin) return false;
   const appUrl = getConfiguredAppUrl();
-  if (!origin || !appUrl) return false;
+  if (!appUrl) {
+    // APP_URL not configured (e.g. Vercel): trust requests whose Origin
+    // matches the request's own host (same-origin fallback).
+    try {
+      const originHost = new URL(origin).host;
+      return originHost === req.get('host');
+    } catch {
+      return false;
+    }
+  }
   try {
     return new URL(origin).origin === appUrl;
   } catch {

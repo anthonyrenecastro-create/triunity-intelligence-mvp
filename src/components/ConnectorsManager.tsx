@@ -31,7 +31,7 @@ interface AuditEvent {
 }
 
 export function ConnectorsManager() {
-  const { isAuthenticated: auth0Authenticated, loginWithRedirect, logout: auth0Logout, getAccessTokenSilently, isLoading: auth0Loading } = useAuth0();
+  const { isAuthenticated: auth0Authenticated, loginWithRedirect, logout: auth0Logout, getAccessTokenSilently, isLoading: auth0Loading, error: auth0Error } = useAuth0();
   const [connectors, setConnectors] = useState<Connector[]>([]);
   const [tools, setTools] = useState<Record<string, ConnectorTool[]>>({});
   const [authConfigured, setAuthConfigured] = useState(false);
@@ -120,6 +120,13 @@ export function ConnectorsManager() {
       setNotice(error instanceof Error ? error.message : 'Auth0 login failed.');
     }
   };
+
+  // Surface Auth0 SDK errors (e.g. failed silent auth) in the notice area.
+  useEffect(() => {
+    if (auth0Error) {
+      setNotice(`Auth0 error: ${auth0Error.message || auth0Error.name || 'unknown'}`);
+    }
+  }, [auth0Error]);
 
   // When Auth0 redirect completes, exchange the token for a connector session.
   useEffect(() => {
